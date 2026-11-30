@@ -1836,6 +1836,9 @@ const ALL_MODES = [
 ];
 
 // ═══ MAPLIBRE GL — INIT ═══
+// Clé CARTO Basemaps (gratuite, non commerciale, restreinte au domaine talaria-iota.vercel.app)
+// Visible côté client par nature : la sécurité repose sur la restriction de domaine.
+const CARTO_KEY = 'cb1_5id4_1_d65832bf1c54b4ad5bcd7ea6';
 const map = new maplibregl.Map({
   container: 'map',
   style: {
@@ -1843,9 +1846,7 @@ const map = new maplibregl.Map({
     sources: {
       'carto-light': {
         type: 'raster',
-        tiles: ['https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
-                'https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
-                'https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'],
+        tiles: ['https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png?key=' + CARTO_KEY],
         tileSize: 256,
         attribution: '© OpenStreetMap © CARTO'
       }
